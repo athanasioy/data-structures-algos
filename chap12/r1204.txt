@@ -7,10 +7,9 @@ Answer:
 Stable sorting algorithms perserve the order of elements with the same
 ordering key.
 
-
-Merge-sort as implement in section 12.2.2 is stable because:
-1. When merging sorted sequences, the left side is prioritized
-when S1[i] == S2[j], thus perserving original ordering of elements.
+Merge-sort as implement in section 12.2.2 is NOT stable because:
+1. When merging sorted sequences, the left side is NOT prioritized
+when S1[i] == S2[j], thus failing to perserve original ordering of elements.
 (Elements in S1 appear before elements in S2 in the original 
 sequence S)
 
