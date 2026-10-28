@@ -1,0 +1,20 @@
+Is our linked-list-based implementation of merge-sort given in Code Frag-
+ment 12.3 stable? Explain why or why not.
+
+Answer:
+
+
+No, the linked-list implementation is not stable because it fails to
+perserve the original ordering of elements.
+
+The original LinkedList S is split
+into S1 and S2, where S1 holds the elements to the left of 
+mid and S2 holds the right elements of S1.
+
+When merging sorted sequences S1 and S2, if S1.First() 
+is equal to S2.First(), then we merge from S2 into original
+sequence S, failing to perserve the original ordering
+of elements. If we prioritized S1 instead of S2, then the
+implementation of merge-sort would be stable
+
+

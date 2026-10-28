@@ -1,0 +1,24 @@
+Suppose we modify the deterministic version of the quick-sort algorithm
+so that, instead of selecting the last element in an n-element sequence as
+the pivot, we choose the element at index ⌊n/2⌋. What is the running time
+of this version of quick-sort on a sequence that is already sorted?
+
+
+Answer:
+
+Since the sequence is already sorted, getting the floor(n/2) element
+will produce -- assuming distinct elements -- equal L and G groups.
+
+Thus, the height of the recursion tree will be O(logn), since the problem
+gets divided by 2 on each recursive call.
+
+The total amount of work inside the quicksort algorithm is
+1. N comparisons for creating groups of L,G,P
+2. N append operations on sequence S
+It it thus O(N)
+
+Thus the total running time quicksort is O(nlogn).
+
+
+If sequence has duplicate elemenets, we can expect that L,G groups
+we will be roughly the same size on subsequent calls of quicksort.
