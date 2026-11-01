@@ -1,0 +1,36 @@
+If the outermost while loop of our implementation of inplace quick sort
+(line 7 of Code Fragment 12.6) were changed to use condition left < right
+(rather than left <= right), there would be a flaw. Explain the flaw and
+give a specific input sequence on which such an implementation fails.
+
+
+Answer:
+
+(line 7: while left <= right)
+
+/* Scratch Pad
+Assume sequence
+[5,3,2,66,7,13,5]
+ l           r p
+ l   r         p
+
+[2,3,5,66,7,13,5]
+   rl          p
+
+[2,5,5,66,7,13,3]
+wrong
+
+EO Scratch Pad */
+
+If the condition was left < right instead of 
+left <= right the left index would not increment
+far enough for division step to correctly take place,
+which is made by the swapping the left index with
+the pivot.
+
+The left index needs to surpass the right index
+to ensure that it lands in a value greater than then pivot.
+
+
+An example sequence that strict less than condition fails
+is [5,3,2,66,7,13,5]

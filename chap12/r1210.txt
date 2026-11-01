@@ -1,0 +1,22 @@
+Show that the best-case running time of quick-sort on a sequence of size
+n with distinct elements is Ω(nlogn).
+
+
+Answer:
+
+The best running case for quicksort is when the elements
+are most evenly divided in the Lesser, Equal and Greater
+subproblems.
+
+Since all elements are distinct, the Eqaul subproblem
+will always have exactly 1 element, and Larger and Lesser
+subproblem have the same size.
+
+In this case, the height of the recursion tree is Ω(logn)
+and the total number of operations is n for splitting the 
+the sequence into L,P,G and n for appending the sorted sequences,
+for a total amount of operations that is 2n, which is Ω(n).
+
+Hence, the total running time of quicksort is Ω(nlogn)
+
+

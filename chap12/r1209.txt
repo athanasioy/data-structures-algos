@@ -2,3 +2,23 @@ Consider a modification of the deterministic version of the quick-sort al-
 gorithm where we choose the element at index ⌊n/2⌋as our pivot. De-
 scribe the kind of sequence that would cause this version of quick-sort to
 run in Ω(n^2) time.
+
+
+Answer:
+
+Let S be a sequence of elements.
+Let S (and subproblems of S as created by recursive
+executions of quicksort) always hold the 
+largest element at index position floor(n/2).
+
+
+This sequence will result in Ω(n^2) time of quicksort,
+since the pivot will always be largest elements in the
+(sub)sequence, hence this produce subsequences of n-1
+elements (where n is the subproblem size) in the 'less than the pivot' group
+up until the subproblem size equals zero.
+
+This will be produce a total number of operation of n-1 + n-2 + n - 3...
+which is Ω(n^2)
+
+

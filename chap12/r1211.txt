@@ -1,0 +1,43 @@
+Suppose function inplace quick sort is executed on a sequence with du-
+plicate elements. Prove that the algorithm still correctly sorts the input
+sequence. What happens in the partition step when there are elements
+equal to the pivot? What is the running time of the algorithm if all the
+input elements are equal?
+
+
+Answer:
+
+/* Scratch Pad
+[3,10,32,5,15,5]
+    l    r    p
+
+[3,5,32,10,15,5]
+     lr       p
+   r l        p
+
+[3,5,5,10,15,32]
+EO Scratch Pad */
+
+Elements equal to the end up the left of the pivot when
+the final switch happens, which perseves correctness of
+the algorithm.
+
+
+/* Scratch Pad
+[5,5,5,5,5,5]
+ l       r p
+   l   r
+     rl
+    r  l
+    r  p   l
+EO Scratch Pad */
+
+Whel all values are equal, at each pass we are doing
+n/2 increments of left and right positions n/2 swaps,
+plus 1 swap operation at the end. Thus, the work
+for each call is O(n). The subproblem sizes are also
+roughly equal, so that means that each recursive call
+the problem size gets divided by two, which results
+in a O(logn) height of the recursion call tree.
+
+Thus the total execution time is O(nlogn) 
