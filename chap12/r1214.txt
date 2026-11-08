@@ -1,0 +1,27 @@
+Following our analysis of randomized quick-sort in Section 12.3.1, show
+that the probability that a given input element x belongs to more than
+2logn subproblems in size group i is at most 1/n^2.
+
+Answer:
+
+/* Scratch Pad
+
+group i =>  size of subproblem between (3/4)^(i+1)n and (3/4)^(i)n
+
+EO Scratch Pad */
+
+The probability that element x jumps from
+group i to group i+1 on every recursive call is 1/2.
+
+That means that the probabily that
+the probabilty that element x stays in group i
+is for k consecutive recursive calls is
+1/2^k.
+
+Let P(x,k) be that probability.
+
+P(x,2logn) <= 1/2^(2logn) = 1/2^(log(n^2)) = 1/n^2
+
+Thus, the probability P(x,2logn), i.e. an element
+x stays in 2logn or more subgroups, is at most 1/n^2.
+

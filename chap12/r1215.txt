@@ -1,0 +1,64 @@
+Of the n! possible inputs to a given comparison-based sorting algorithm,
+what is the absolute maximum number of inputs that could be correctly
+sorted with just n comparisons?
+
+
+Answer:
+/* Scratch Pad 
+
+I don't quite understand this question.
+For a given sequence S with length n,
+there are n! possible "ways" - permutations -
+that S can be arranged and thus be
+fed into a comparison-based algorith.
+
+Out of n!, what is the maximum number of said
+permutations such that S can be sorted
+with n comparisons?
+
+Well, for starters, if all elements in S
+are equal, every permutation is sorted,
+but I guess that leaves us with 1 permutation,
+not n!.
+
+So if there are n! permutations, every element
+in S must be distinct.
+
+No algorithm can sort with just n comparisons,
+and even if the internal workings of such
+an algorithm managed to do n comparisons and
+still corerctly sort under certain conditions,
+the question doesn't specify an algorithm
+to begin with.
+
+So, the question is purely a quantitative one.
+
+Given the analysis of Proposition 12.4, the
+number of comparisons is equal to the depth
+of the comparison tree T. The comparison tree
+however is concerned with counting comparisons,
+and does not explicitly check if and when S 
+is sorted. It also does not make any
+assumption about a particular permutation of S,
+it simply derives that the height of the
+tree is log(n!). So the comparison tree
+does not appear to be useful here.
+
+
+EO Scratch Pad*/
+
+Answer:
+
+A permutation can be correctly
+sorted if it reaches a valid leaf node in 
+the comparison tree, for the algorthim
+reached a permutation of S and thus compared all
+elements which each other.
+
+For a binary tree with height
+n, there are at most 2^n leaf nodes.
+
+
+Therefore the absolute maximum number of permutations
+of S that can be sorted with n comparisons is 2^n.
+

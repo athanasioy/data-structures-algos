@@ -1,0 +1,108 @@
+Jonathan has a comparison-based sorting algorithm that sorts the first k
+elements of a sequence of size n in O(n) time. Give a big-Oh characteri-
+zation of the biggest that k can be?
+
+
+Answer:
+
+/* Scratch Pad
+
+We need to find the biggest k in big-Oh notation
+such that Jonathan's algorithm comparison based
+algorithm can still sort k elements in O(n).
+
+In essence the sorting algorithm sorts k elements
+instead of n. We need to derive the comparison
+tree for k elements in terms of n.
+
+Each leaf node the comparison tree T for k elements
+corresponds to a permutation of k with the total
+number of permutations being k!.
+
+Since we are seeking the biggest k, we must keep
+comparisons to a minimum, thus the height of the 
+tree must be log(k!), i.e. the comparison binary
+tree is full on every depth and has the minimum
+possible height given the k! external nodes.
+
+log(k!) must be O(n)
+
+h >= log(k!)
+h >= log(n!) - log((n-k)!)
+
+
+k permutations of n is equal
+to n!/(n-k)!
+
+log(n!/(n-k)!) is O(n), scales linearly with n
+
+n!/(n-k)! is O(2^n)
+
+
+log(n!) < log(n^n) = nlog(n)
+log((n-k)!) < (n-k)*log(n-k) = nlog(n-k) - klog(n-k)
+
+
+log(n!/(n-k)!) = log(n) + log(n-1) + log(n-2) + ... + log(n-k-1) < log(n) + log(n) + log(n) +... for k terms
+
+log(n!/(n-k)!) < klogn
+
+
+klogn must be O(n)
+
+klogn <= cn, for some c and n0>n
+k<=c*n/logn
+=>
+k is O(n/logn)
+
+
+EO Scatch Pad */
+
+
+Answer:
+
+We need to find the biggest k in big-Oh notation
+such that Jonathan's algorithm comparison based
+algorithm can still sort k elements in O(n).
+
+Each leaf node the comparison tree T for k elements
+corresponds to a permutation of k with the total
+number of permutations being k!.
+
+Since we are seeking the biggest k such that
+k elements are sorted in O(n), that implies that
+we need to keep comparisons to a minimum.
+That implies that the height of T must be kept 
+to the minimum, which implies that height h=log(n_external) [1]
+
+Since k are sorted in O(n) time, that means
+that the total amount of comparisons is O(n),
+which implies that height h is O(n). [2]
+
+Thus h=log(k!) 
+=>
+log(k!) is O(n)
+
+Furthermore, there are n!/(n-k)! k permutations of S.
+
+Thus, n_external=n!/(n-k)! 
+=> [1]
+h=log(n!/(n-k)!)
+=> [2]
+log(n!/(n-k)!) is O(n)
+
+log(n!/(n-k!)) = log(n) + log(n-1) + log(n-2) ... log(n-k-1) < log(n) + log(n) + log(n) ... for k logn terms
+
+log(n!/(n-k!))  < klogn
+
+since log(n!/(n-k!) is O(n), klogn is O(n)
+
+klogn <= cn , for some c and n0>n
+
+k <= cn/logn
+
+=> k is O(n/logn)
+
+Thus the biggest that k can be in big-Oh notation is O(n/logn)
+
+

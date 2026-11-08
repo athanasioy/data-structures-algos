@@ -1,0 +1,59 @@
+If the conditional at line 14 of our inplace quick sort implementation of
+Code Fragment 12.6 were changed to use condition left < right (rather
+than left <= right), there would be a flaw. Explain the flaw and give a
+specific input sequence on which such an implementation fails.
+
+Answer:
+
+( if left < right instead of left <= right)
+
+/* Scratch pad
+
+[5,8,7,8]
+ l   r, p
+
+[5,8,7,8]
+   lr
+EO Scartch pd */
+
+Changing the condition from less equal to strictly
+less will result in infinite loop when the left
+and right and index reach the same index and that 
+index is equal to the pivot. Since left and right
+are equal to the pivot, they will not increment
+via the first and second while loops respectively.
+They will also not be incremented by the final if
+clause, since left and right and equal.
+
+An example sequence that presents this behavior is
+[5,8,7,8].
+
+function
+def inplace quick sort(S, a, b):
+    """Sort the list from S[a] to S[b] inclusive using the quick-sort algorithm"""
+    if a >= b: return
+    # range is trivially sorted
+    pivot = S[b]
+    # last element of range is pivot
+    left = a
+    # will scan rightward
+    right = b−1
+    # will scan leftward
+    while left <= right:
+        # scan until reaching value equal or larger than pivot (or right marker)
+        while left <= right and S[left] < pivot:
+            left += 1
+        # scan until reaching value equal or smaller than pivot (or left marker)
+        while left <= right and pivot < S[right]:
+            right −= 1
+        if left <= right:
+            # scans did not strictly cross
+            S[left], S[right] = S[right], S[left]
+            # swap values
+            left, right = left + 1, right −1
+    # shrink range
+    # put pivot into its final place (currently marked by left index)
+    S[left], S[b] = S[b], S[left]
+    # make recursive calls
+    inplace quick sort(S, a, left −1)
+    inplace quick sort(S, left + 1, b)
