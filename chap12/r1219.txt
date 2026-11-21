@@ -1,0 +1,17 @@
+Suppose S is a sequence of n values, each equal to 0 or 1. How long
+will it take to sort S with the merge-sort algorithm? What about
+quick-sort?
+
+Answer:
+
+Merge-sort will take O(nlogn) time to sort the sequence. Merge-sort
+has no worst case scenario and the sequence will be divided by two at
+each subproblem, thereby producing a recursion tree of logn height and
+a total O(nlogn) time to sort.
+
+
+Quick-sort will take O(n) take to complete, since the algorithm will
+pick either 0 or 1, and produce a subproblem that has all of its
+values equal. Therefore, the height of recursion tree will be 2, which
+is O(1). The concatenation of the sorted sequences is O(n), thereby
+producing a total running time of O(n)

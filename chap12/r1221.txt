@@ -1,0 +1,15 @@
+Given a sequence S of n values, each equal to 0 or 1, describe an
+in-place method for sorting S.
+
+Answer:
+
+1. Count the number of occurances of 0 and 1 in the input sequence.
+
+2. Let k_0 be the number of zeros and k_1 be the number of ones in the
+sequence.
+
+3. For the first k_0 elements of S, assign 0.
+
+4. For the remaining k_1 elements of, assign 1.
+
+

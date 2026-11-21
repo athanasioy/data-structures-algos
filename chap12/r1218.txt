@@ -1,0 +1,21 @@
+Describe a radix-sort method for lexicographically sorting a sequence
+S of triplets (k,l,m), where k, l, and m are integers in the range
+[0,N −1], for some N ≥2. How could this scheme be extended to
+sequences of d-tuples (k1,k2,...,kd), where each ki is an integer in
+the range [0,N −1]?
+
+
+Answer:
+
+Radix-sort sorts lexicographically by applying a stable version of
+bucket sort to each element of the input sequence, treating each
+element of the input sequence as a tuple and sorting from the last
+element to the first.
+
+Likewise, we can sort triplets of (k,l,m) by applying bucket sort
+first on element m, then on l and lastly on k. This will result in a
+lexicographically sorted seqeunces.
+
+In the general case, we sort d-tuples by sorting firstly on kd'th,
+then on kd-1'th element until we reach the k1'th element.
+

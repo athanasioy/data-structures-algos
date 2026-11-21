@@ -1,0 +1,18 @@
+Is the bucket-sort algorithm in-place? Why or why
+not?
+
+
+Answer:
+
+A sorting algorithm is considered in-place if it
+uses a small amount of memory in addition to the
+needed memory to hold the original input.
+
+The bucket sort allocates a new dynamic array of
+size N, where N is the maximum element in the
+original sequence S. Bucket sort also allocates a
+new dynamic array for every index position of the
+dynamic array.
+
+Therefore, the bucket sort cannot be considered an
+in-place sorting algorithm
