@@ -1,0 +1,14 @@
+Show that the worst-case running time of quick-select on an n-element
+sequence is Ω(n2)
+
+
+Answer:
+
+It is clear that a single invocation of the quick_select function is
+O(n), since we iterate the sequence 3 times to generate L,G,E groups.
+
+The Ω(n^2) case arrives when the randomized quick_select algorithm
+continiously fails to evenly divide the sequence into almost equal
+L,G,E groups, thereby generating a recursion tree height that is 
+O(n). Such a degenarate sequence would incur a total O(n) calls
+of O(n) steps, which is Ω(n^2). 

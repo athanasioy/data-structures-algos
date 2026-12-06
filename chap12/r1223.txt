@@ -1,0 +1,21 @@
+What is the best algorithm for sorting each of the following: general com-
+parable objects, long character strings, 32-bit integers, double-precision
+floating-point numbers, and bytes? Justify your answer.
+
+
+Answer:
+
+Generally speaking, sorting almost sorted sequences is way faster with
+insertion sort, since insertion sort runs in O(n+m), where m is the number of
+swaps needed for the sequence to become fully sorted.
+
+Divide and Conquer strategies such as merge-sort and quick-sort are always
+viable options, and one may be better than the other depending on other factors
+such as how much memory we can allocate to conduct sorting (some algorithms can
+run in place easily, while others cannot).
+
+
+Finally, when the range of values [0, N-1] inside the sequence is relatively
+small, we can use bucket sort to sort in O(n+N) time, where N denotes the
+largest possible value.  Sorting lexicopgrahic sequences can be efficiently
+sorted via Radix-Sort by treating strings as tuples of characters. 

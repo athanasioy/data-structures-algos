@@ -1,3 +1,25 @@
 Give an example input list that requires merge-sort and heap-sort to take
 O(nlogn) time to sort, but insertion-sort runs in O(n) time. What if you
 reverse this list?
+
+/* SCRATCHPAD
+
+Merge-Sort -> Divide and Conque. O(nlogn)
+
+Heap-Sort -> Add Items into a heap in O(n), execute remove_min n times for a
+total exection time of O(n) + nO(logn), which is O(nlogn)
+
+Insertion-Sort -> Swap elements and sort position from 0 to n incrementally.
+Runs in O(n^2)
+
+EO SCRATCHPAD */
+
+Answer:
+
+If the list is already sorted, insertion sort runs in O(n) because no swaps
+are being made and the algorithm just iterates every element. Heap Sort
+and Merge-Sort always run in O(nlogn).
+
+If the list is reversed, insertion sort runs in O(n^2).
+
+
